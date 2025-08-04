@@ -1,0 +1,62 @@
+<div class="product-container">
+    <h2>Gestion des produits</h2>
+
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()" enctype="multipart/form-data" class="product-form">
+
+        <input formControlName="id" type="hidden" />
+
+        <label>Nom</label>
+        <input type="text" formControlName="nom" required />
+
+        <label>Prix</label>
+        <input type="number" formControlName="prix" required />
+
+        <label>Catégorie</label>
+        <select formControlName="categorie">
+        <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+
+      </select>
+
+        <label>Référence</label>
+        <input type="text" formControlName="reference" />
+
+        <label>Matricule</label>
+        <input type="text" formControlName="matricule" />
+
+        <label>Date d'expiration</label>
+        <input type="date" formControlName="dateExpiration" />
+
+        <label>Fichier</label>
+        <input type="file" (change)="onFileSelected($event)" />
+
+        <div class="form-buttons">
+            <button type="submit">{{ productForm.value.id ? 'Mettre à jour' : 'Créer' }}</button>
+            <button type="button" (click)="resetForm()">Annuler</button>
+        </div>
+    </form>
+
+    <hr>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Catégorie</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let p of products">
+                <td>{{ p.nom }}</td>
+                <td>{{ p.prix }} MAD</td>
+                <td>{{ p.categorie }}</td>
+                <td>
+                    <button (click)="editProduct(p)">Modifier</button>
+                    <button (click)="deleteProduct(p.id!)">Supprimer</button>
+                    <a [href]="downloadUrl(p.id!)" target="_blank" *ngIf="p.fechier">Télécharger</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
